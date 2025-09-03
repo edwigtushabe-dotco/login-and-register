@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <div class="bg-overlay"></div>
+    <div class="container">
+        <!-- Add above your form -->
+        <div id="message"></div>
+        <form action="#" method="post">
+            <h1>Register</h1>
+            <div class="input-container">
+                <input type="text" id="username" name="username" placeholder="Username" required>
+                <i class="fa fa-user"></i>
+            </div>
+            <div class="input-container">
+                <input type="email" id="email" name="email" placeholder="Email" required>
+                <i class="fa fa-envelope"></i>
+            </div>
+            <div class="input-container">
+                <input type="password" id="password" name="password" placeholder="Password" required>
+                <i class="fa fa-lock"></i>
+            </div>
+            <div class="input-container">
+                <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm Password" required>
+                <i class="fa fa-lock"></i>
+            </div>
+            <button type="submit" class="btn">Register</button>
+            <div class="register-link">
+                <p>Already have an account? <a href="index.html"><b>Login</b></a></p>
+            </div>
+        </form>
+    </div>
+    <script>
+document.querySelector('form').onsubmit = async function(e) {
+    e.preventDefault();
+    const data = {
+        username: document.getElementById('username').value,
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value
+    };
+    const res = await fetch('http://localhost:3000/register', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+    });
+    const result = await res.json();
+    console.log(result);
+    const msgDiv = document.getElementById('message');
+    if (res.ok) {
+        msgDiv.style.color = "green";
+        msgDiv.textContent = result.message + " Redirecting to login...";
+        setTimeout(() => window.location.href = "index.html", 1500);
+    } else {
+        msgDiv.style.color = "red"; 
+        msgDiv.textContent = result.message;
+    }
+};
+</script>
+</body>
+</html>
